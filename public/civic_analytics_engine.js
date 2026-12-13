@@ -205,7 +205,9 @@ function buildCivicAnalytics(snap) {
   };
 }
 
-module.exports = {
-  buildCivicAnalytics, buildingEconomy, distributionRail, colonyCensus,
-  accountSprawl, civicIndex, bandOf, buildingsOf, distributionOf, coloniesOf, accountsOf, ranked
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildCivicAnalytics, buildingEconomy, distributionRail, colonyCensus,
+    accountSprawl, civicIndex, bandOf, buildingsOf, distributionOf, coloniesOf, accountsOf, ranked
+  };
+}

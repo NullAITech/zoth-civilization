@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
 header{padding:10px 22px;border-bottom:2px solid var(--gold);background:#0B0C12}
 h1{margin:0;font-size:20px}h1 small{display:block;font-size:12px;color:var(--dim);font-weight:400}
-main{padding:12px 22px;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+main{padding:12px 22px;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .card h2{font-size:13px;letter-spacing:1px;color:var(--gold);margin:0 0 10px;text-transform:uppercase}
 .row{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
@@ -17,6 +17,7 @@ main{padding:12px 22px;max-width:1400px;margin:0 auto;display:grid;grid-template
 .bar{flex:1;height:12px;background:#1A1E29;border-radius:6px;overflow:hidden;min-width:0}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1f,var(--gold))}
 .row code{font-family:ui-monospace,monospace}
+@media(max-width:560px){.row{flex-wrap:wrap}.row span:first-child{width:auto;flex:0 0 auto}.row .bar{min-width:96px}}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--dim);margin:2px 4px 2px 0}
 .pill.live{border-color:var(--good);color:var(--good)}
 .pill.warn{border-color:var(--gold);color:var(--gold)}
@@ -101,7 +102,8 @@ function render(now){
   genBar.innerHTML=d.generationMix.map(function(g){return '<i style="width:'+Math.round(g[1]/mxGen*100)+'%" title="gen '+g[0]+'"></i>';}).join('')+'<i style="width:2px;background:transparent"></i>';
   document.getElementById('genCode').textContent=d.generationMix.map(function(g){return 'g'+g[0]+':'+g[1];}).join(' · ')||'—';
   var iniBtn=document.getElementById('initBar');iniBtn.style.width=Math.min(100,d.avgInitiative)+'%';
-  document.getElementById('initCode').textContent='avg '+d.avgInitiative+' · top '+d.topInitiative[0].initiative+' '+esc(d.topInitiative[0].name);
+  var topInit=d.topInitiative&&d.topInitiative[0];
+  document.getElementById('initCode').textContent=topInit?('avg '+d.avgInitiative+' · top '+topInit.initiative+' '+topInit.name):('avg '+d.avgInitiative);
   document.getElementById('dynCadre').innerHTML=d.cadreMix.map(function(k){return '<span class="pill">'+(ICON[k[0]]||'◈')+' '+esc(k[0])+' '+k[1]+'</span>';}).join('')
     ||'<span class="pill">no cadre data</span>';
   document.getElementById('dynTop').innerHTML='<b style="color:var(--dim);font-size:12px">top initiative</b> '+d.topInitiative.slice(0,6).map(function(a){

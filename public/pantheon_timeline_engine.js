@@ -174,4 +174,6 @@ function buildPantheonTimeline(snap, nowMs) {
   };
 }
 
-module.exports = { buildPantheonTimeline, agentRow, sovereignProgress, meditationContinuity, cadreRollup };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildPantheonTimeline, agentRow, sovereignProgress, meditationContinuity, cadreRollup };
+}

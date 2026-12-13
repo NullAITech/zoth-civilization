@@ -67,12 +67,18 @@ test('agent rows carry the full execution schema', async () => {
 });
 
 test('GET /api/pantheon-activity is read-only: engine snapshot unchanged', async () => {
-  const beforeSnap = engine.getSnapshot();
-  await getJson('/api/pantheon-activity');
-  await getJson('/api/pantheon-activity');
-  const afterSnap = engine.getSnapshot();
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(afterSnap)), JSON.parse(JSON.stringify(beforeSnap)),
-    'snapshot mutated — the route must be read-only');
+  const realTick = engine.tick;
+  engine.tick = () => {};
+  try {
+    const beforeSnap = engine.getSnapshot();
+    await getJson('/api/pantheon-activity');
+    await getJson('/api/pantheon-activity');
+    const afterSnap = engine.getSnapshot();
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(afterSnap)), JSON.parse(JSON.stringify(beforeSnap)),
+      'snapshot mutated — the route must be read-only');
+  } finally {
+    engine.tick = realTick;
+  }
 });
 
 test('POST to /api/pantheon-activity is rejected, never 200-by-write', async () => {

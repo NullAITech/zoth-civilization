@@ -514,7 +514,7 @@
           <button type="button" id="hudToggleDock" class="hud-pill-btn" data-hud="dock" title="Toggle Pantheon Avatars Roster Drawer (D)" aria-pressed="false">
             <span class="hud-pill-dot"></span>
             <span class="hud-pill-icon">👥</span>
-            <span class="hud-pill-text">Roster (21)</span>
+            <span class="hud-pill-text">Roster (23)</span>
             <kbd>D</kbd>
           </button>
           <button type="button" id="hudToggleHuddles" class="hud-pill-btn" data-hud="huddles" title="Toggle Active Pantheon Huddles Drawer" aria-pressed="false">

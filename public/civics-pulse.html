@@ -105,7 +105,9 @@ function computeIndex(s){
   const treasury=goal>0?Math.min(100,(cur/goal)*100):0;
   const idx=Math.round(0.30*engagement+0.20*pranaCap+0.20*initMean+0.20*align+0.10*treasury);
   const band=idx>=75?0:idx>=55?1:idx>=35?2:3;
-  return {idx,band,engagement,pranaCap,initMean,align,treasury,mrr,on,med,off,cur,goal,SB:SB[band],cc:CC[band]};
+  return {idx,band,engagement,pranaCap,initMean,align,treasury,mrr,on,med,off,cur,goal,
+    day:Number(st.day)||1,ticks:Number(st.totalTicks)||0,cycles:Number(st.completedAdytumCycles)||0,
+    totalAgents:ag.length,SB:SB[band],cc:CC[band]};
 }
 
 function render(a){
@@ -118,7 +120,7 @@ function render(a){
     ['Prana · mean vitality',a.pranaCap],
     ['Initiative depth · mean score',a.initMean],
     ['Sovereign alignment',a.align],
-    ['Treasury · '+a.cur.toLocaleString('en-US',{currency:'USD',maximumFractionDigits:0})+' / $'+a.goal.toLocaleString('en-US',{maximumFractionDigits:0}),a.treasury],
+    ['Treasury · $'+a.cur.toLocaleString('en-US',{maximumFractionDigits:0})+' / $'+a.goal.toLocaleString('en-US',{maximumFractionDigits:0}),a.treasury],
   ];
   $('subs').innerHTML=rows.map(r=>{
     const v=Math.round(r[1]);
@@ -131,6 +133,9 @@ function render(a){
     +'<span class="pill">'+a.off+' resting</span>';
   $('treasury').innerHTML='<div class="row"><span class="k">MRR</span><span class="v">$'+a.mrr.toLocaleString('en-US',{maximumFractionDigits:0})+'</span></div>'
     +'<div class="row"><span class="k">raised / goal</span><span class="v">$'+a.cur.toLocaleString('en-US',{maximumFractionDigits:0})+' / $'+a.goal.toLocaleString('en-US',{maximumFractionDigits:0})+'</span></div>';
+  $('vigr').innerHTML='<div class="row"><span class="k">Pantheon agents</span><span class="v">'+a.totalAgents+'</span></div>'
+    +'<div class="row"><span class="k">Day · ticks</span><span class="v">Day '+a.day+' · '+a.ticks.toLocaleString('en-US')+'</span></div>'
+    +'<div class="row"><span class="k">Adytum cycles</span><span class="v">'+a.cycles.toLocaleString('en-US')+'</span></div>';
 }
 
 async function poll(){

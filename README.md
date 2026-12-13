@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT" />
   <img src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node 18+" />
-  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/version-3.0.0-blue?style=flat-square" alt="Version 3.0.0" />
   <img src="https://img.shields.io/badge/port-9393-lightgrey?style=flat-square" alt="Port 9393" />
 </p>
 
@@ -85,6 +85,7 @@ Runs offline with deterministic heuristics; upgrades to live dialogue via **Nous
 | `Security` (4) | `LYCAN`, `ONYX`, `SCORPIUS`, `PIXEL-SHIBA` |
 | `Creative` (3) | `KITSUNE`, `LEVIATHAN`, `AQUILA` |
 | `Swarm` (4) | `KRAKEN`, `AETHER`, `PIXEL-NEKO`, `RADICAL-MINION` |
+| `Record Keepers` (2) | `THOTH` (`Architects`), `SESHAT` (`Swarm`) — 23 total Pantheon agents |
 
 ## CLI & API
 
@@ -99,6 +100,14 @@ Runs offline with deterministic heuristics; upgrades to live dialogue via **Nous
 | `GET` | `/api/system/health` | Uptime, heap/RSS, CPU thermal (`55C` guard), voice status, agent/colony counts |
 | `GET` | `/api/status`, `/api/stats` | Full state (`day`, `hour`, `totalTicks`, `agents`, `buildings`, `tarotKeys`) |
 | `GET` | `/api/stream` | `text/event-stream` SSE feed of ticks and dialogue |
+| `GET` | `/api/civic-treasury` | Civic Treasury & Vaelor Ledger (goal progress, SOL/BTC/Stripe, Vaelor PoUW, governance) |
+| `GET` | `/api/civ-analytics` | Material economy analytics (buildings, civic rail, colonies, account sprawl) |
+| `GET` | `/api/pantheon-activity`, `/api/pantheon-cohesion`, `/api/pantheon-vitality` | Live execution board, cadre cohesion index, and 23-agent vitality matrix |
+| `GET` | `/api/pantheon-timeline`, `/api/pantheon-keycycle` | Sovereign progression timeline and 22-key cycle / building stewardship map |
+| `GET` | `/api/pantheon-conclave`, `/api/pantheon-vigilance` | Dynasty lineage + requisition consensus and 0–100 Sovereign Health Composite |
+| `GET` | `/api/hermetic-rite` | Hermetic reflection totals, 22-key coverage, principle audit, and cadre devotion |
+| `GET` | `/api/research`, `/api/pantheon-research` | Thoth & Seshat public-record facts and Research Desk knowledge-economy analytics |
+| `GET` / `POST` | `/api/requisitions`, `/api/requisitions/{generate,action,submit}` | Requisition Ledger (also aliased under `/api/wishlist*`) |
 | `GET` | `/api/adytum`, `/api/adytum/status` | Active Adytum Key (`0-21`) progression |
 | `GET` | `/api/reflections` | Recent agent contemplation entries |
 | `GET` | `/api/mind`, `/api/mind/graph`, `/api/mind/roster` | Working sets, relational graph, full roster |
@@ -107,6 +116,7 @@ Runs offline with deterministic heuristics; upgrades to live dialogue via **Nous
 | `POST` | `/api/control`, `/api/scope` | Pause/resume ticks, update horizon |
 | `POST` | `/api/llm/proxy` | Stateless allowlisted BYOK inference proxy |
 | `GET` / `POST` | `/api/voice/status`, `/api/voice/speak` | Kokoro ONNX voice status and WAV synthesis |
+| Pages | `/civics.html`, `/civics-pulse.html`, `/civics-analytics.html`, `/dynasty_conclave.html`, `/timeline.html`, `/vigilance.html`, `/gallery.html` | Zero-egress read-only civic dashboards and 22-Key Sanctuary |
 
 ## Zoth Studio v2 Integration
 

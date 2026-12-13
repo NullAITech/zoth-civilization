@@ -158,12 +158,14 @@ function buildDynastyConclave(snap) {
   };
 }
 
-module.exports = {
-  buildDynastyConclave,
-  dynastySummary,
-  conclaveSummary,
-  lineageOf,
-  requisitionsOf,
-  ranked,
-  ICON
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildDynastyConclave,
+    dynastySummary,
+    conclaveSummary,
+    lineageOf,
+    requisitionsOf,
+    ranked,
+    ICON
+  };
+}

@@ -27,7 +27,7 @@ const mindEngine = require('./engine/mind_engine');
 
 const PORT = process.env.PORT || 9393;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.ZOTH_DATA_DIR ? path.resolve(process.env.ZOTH_DATA_DIR) : path.join(__dirname, 'data');
 
 const engine = new CivilizationEngine(DATA_DIR);
 
@@ -181,7 +181,8 @@ function requestSpeech(text, voiceId) {
 }
 
 startVoiceWorker();
-setInterval(watchVoice, 2000);
+const voiceWatchTimer = setInterval(watchVoice, 2000);
+if (typeof voiceWatchTimer.unref === 'function') voiceWatchTimer.unref();
 
 // SSE connection pool
 const sseClients = new Set();
@@ -200,7 +201,7 @@ function getSerializedSnapshot(force = false) {
 
 // Run simulation tick loop every 1000ms (throttled snapshot serialization for zero CPU burn)
 let lastBroadcastTime = 0;
-setInterval(() => {
+const simTickTimer = setInterval(() => {
   engine.tick();
   const now = Date.now();
   if (sseClients.size > 0 && now - lastBroadcastTime >= 1500) {
@@ -208,6 +209,7 @@ setInterval(() => {
     broadcastSSE('tick', null);
   }
 }, 1000);
+if (typeof simTickTimer.unref === 'function') simTickTimer.unref();
 
 function broadcastSSE(event, data) {
   if (sseClients.size === 0) return;
@@ -2300,6 +2302,15 @@ const server = http.createServer((req, res) => {
       stream.pipe(res);
     }
   });
+});
+
+server.on('close', () => {
+  clearInterval(voiceWatchTimer);
+  clearInterval(simTickTimer);
+  for (const client of sseClients) {
+    try { client.end(); } catch (e) {}
+  }
+  sseClients.clear();
 });
 
 function startServer(port = PORT) {

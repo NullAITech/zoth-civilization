@@ -69,12 +69,18 @@ test('GET /api/civ-analytics exposes the four-rail civic distribution card with 
 });
 
 test('GET /api/civ-analytics is read-only: engine snapshot is unchanged after the call', async () => {
-  const beforeSnap = engine.getSnapshot();
-  await getJson('/api/civ-analytics');
-  await getJson('/api/civ-analytics');
-  const afterSnap = engine.getSnapshot();
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(afterSnap)), JSON.parse(JSON.stringify(beforeSnap)),
-    'snapshot mutated — the route must be read-only');
+  const realTick = engine.tick;
+  engine.tick = () => {};
+  try {
+    const beforeSnap = engine.getSnapshot();
+    await getJson('/api/civ-analytics');
+    await getJson('/api/civ-analytics');
+    const afterSnap = engine.getSnapshot();
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(afterSnap)), JSON.parse(JSON.stringify(beforeSnap)),
+      'snapshot mutated — the route must be read-only');
+  } finally {
+    engine.tick = realTick;
+  }
 });
 
 test('wrong method on /api/civ-analytics is rejected, never 200-by-write', async () => {

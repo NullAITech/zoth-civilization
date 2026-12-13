@@ -149,4 +149,6 @@ function buildPantheonCohesion(snap, nowMs) {
   };
 }
 
-module.exports = { buildPantheonCohesion, buildCohesion, cadreRollup, balanceScore };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildPantheonCohesion, buildCohesion, cadreRollup, balanceScore };
+}

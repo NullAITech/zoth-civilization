@@ -177,7 +177,9 @@ function buildResearchDesk(payload, opts) {
   };
 }
 
-module.exports = {
-  buildResearchDesk, factsOf, sourceMix, tagHistogram, readerMix,
-  velocity, truncate, knowledgeIndex, dayNum
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildResearchDesk, factsOf, sourceMix, tagHistogram, readerMix,
+    velocity, truncate, knowledgeIndex, dayNum
+  };
+}

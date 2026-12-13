@@ -170,7 +170,9 @@ function buildKeycycle(snap) {
   };
 }
 
-module.exports = {
-  buildKeycycle, memberRow, cadreRollup, stewardshipMap, keyCoverage,
-  stewardAggregate, cyclePoint, TOTAL_KEYS, FRONTIER_AT, GENESIS_AT
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildKeycycle, memberRow, cadreRollup, stewardshipMap, keyCoverage,
+    stewardAggregate, cyclePoint, TOTAL_KEYS, FRONTIER_AT, GENESIS_AT
+  };
+}

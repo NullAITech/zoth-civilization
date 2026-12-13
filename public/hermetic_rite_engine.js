@@ -191,7 +191,9 @@ function buildHermeticRite(snap) {
   };
 }
 
-module.exports = {
-  buildHermeticRite, reflectionsOf, riteTotals, keyCoverage,
-  principleAudit, cadreDevotion, recentFeed, riteIndex, bandOf, ranked
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildHermeticRite, reflectionsOf, riteTotals, keyCoverage,
+    principleAudit, cadreDevotion, recentFeed, riteIndex, bandOf, ranked
+  };
+}

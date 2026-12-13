@@ -148,4 +148,6 @@ function buildPantheonActivity(snap, nowMs) {
   };
 }
 
-module.exports = { buildPantheonActivity, agentRow, lastActiveMs, stateClass, recencyLabel };
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildPantheonActivity, agentRow, lastActiveMs, stateClass, recencyLabel };
+}

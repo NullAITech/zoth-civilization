@@ -168,7 +168,7 @@ function drawTrend(idxVal){
   const W=cv.width,H=cv.height,x=cv.getContext('2d');
   x.clearRect(0,0,W,H);
   const n=TREND_HIST.length;if(!n)return;
-  const band=c=>c==='good'?'#3FD97C':c==='warn'?'#E8B13C':c==='bad'?'#E4574F':'#7FA7E8';
+  const band=c=>c==='EXPANDING'?'#3FD97C':c==='SUSTAINED'?'#E8B13C':c==='CONTRACTING'?'#E8B13C':c==='INHIBITED'?'#E4574F':'#7FA7E8';
   for(let g=0;g<=4;g++){const y=H-2-((g/4)*(H-8));x.strokeStyle='rgba(255,255,255,.07)';x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();
     x.fillStyle='rgba(245,239,224,.5)';x.font='9px monospace';x.fillText(g*25,W-24,y-2);}
   const min=0,max=100;
@@ -185,7 +185,7 @@ function drawTrend(idxVal){
   x.stroke();
   const lx=px(TREND_MAX-1),ly=py(last);
   x.fillStyle=col;x.beginPath();x.arc(lx,ly,3.4,0,7);x.fill();
-  x.fillStyle='rgba(0,0,0,.55)';x.fillText('last '+last+'/100 · band '+bandOf(last),8,H-8);
+  x.fillStyle='rgba(245,239,224,.82)';x.fillText('last '+last+'/100 · band '+bandOf(last),8,H-8);
 }
 
 function render(a){

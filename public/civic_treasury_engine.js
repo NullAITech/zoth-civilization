@@ -135,7 +135,9 @@ function buildCivicTreasury(snap) {
   return { treasury, monetization, vaelor, governance, index, band: bandOf(index) };
 }
 
-module.exports = {
-  buildCivicTreasury, treasuryRail, monetizationRail, vaelorRail,
-  governanceRail, treasuryIndex, bandOf, stateOf
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildCivicTreasury, treasuryRail, monetizationRail, vaelorRail,
+    governanceRail, treasuryIndex, bandOf, stateOf
+  };
+}

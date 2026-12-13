@@ -14,12 +14,13 @@ import sys, os, json, subprocess, argparse, urllib.request, urllib.error
 TOOL_ID = 'zoth-civilization'
 TOOL_REPO = 'zoth-civilization'
 TOOL_NAME = 'Zoth Civilization Hub'
-TOOL_DESC = 'The living heart of the 21-agent society. Runs the GameBoy pixel world simulation, Adytum Initiation Deck, and meditation art catalog.'
-TOOL_VERSION = '2.5.0'
+TOOL_DESC = 'The living heart of the 23-agent Pantheon society. Runs the 3D orbital & pixel world simulation, civic analytics suite, Adytum Initiation Deck (Keys 0-21), and meditation sanctuary.'
+TOOL_VERSION = '3.0.0'
 TOOL_CATEGORY = 'Swarm & Core'
 TOOL_PORT = 9393
-REPO_DIR = os.path.expanduser('~/NullAITech/zoth-civilization')
-SERVER_JS = os.path.expanduser('~/NullAITech/zoth-civilization/server.js')
+_SCRIPT_REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_DIR = _SCRIPT_REPO_DIR if os.path.exists(os.path.join(_SCRIPT_REPO_DIR, 'server.js')) else os.path.expanduser('~/NullAITech/zoth-civilization')
+SERVER_JS = os.path.join(REPO_DIR, 'server.js')
 STUDIO_URL = f"http://127.0.0.1:3000/tools/{TOOL_ID}"
 LOCAL_PORT_URL = f"http://127.0.0.1:{TOOL_PORT}"
 
@@ -77,6 +78,7 @@ def main():
     raw_status = query_status()
     st = raw_status.get('state', {})
     is_online = raw_status.get('error') is None
+    agents_count = len(raw_status.get('agents', [])) or 23
 
     if parsed.subcommand == 'status':
         summary = {
@@ -85,8 +87,8 @@ def main():
             "hour": st.get("hour"),
             "totalTicks": st.get("totalTicks"),
             "completedAdytumCycles": st.get("completedAdytumCycles"),
-            "agents_count": 21,
-            "treasury_goal": 100000,
+            "agents_count": agents_count,
+            "treasury_goal": st.get("treasuryGoalUSD", 100000),
             "active": st.get("active", False)
         }
         print(f"✦ {TOOL_NAME} Simulation Telemetry:")
@@ -109,7 +111,7 @@ def main():
             "hour": st.get("hour", 0),
             "ticks": st.get("totalTicks", 0),
             "adytum_cycles": st.get("completedAdytumCycles", 0),
-            "agents_count": 21
+            "agents_count": agents_count
         },
         "license": "100% Free & Open Access (Zero Paywalls)",
         "support": {

@@ -128,7 +128,9 @@ function buildPantheonVitality(snap, nowMs) {
   };
 }
 
-module.exports = {
-  buildPantheonVitality, vitalityScore, needsRest, restReason,
-  PRANA_REST_THRESHOLD, MEDITATION_STALE_MS, FRESH_ACTIVITY_MS
-};
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    buildPantheonVitality, vitalityScore, needsRest, restReason,
+    PRANA_REST_THRESHOLD, MEDITATION_STALE_MS, FRESH_ACTIVITY_MS
+  };
+}
