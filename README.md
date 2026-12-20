@@ -15,8 +15,9 @@
 
 | Agents | Adytum Keys | Daemon | Runtime npm deps |
 | --- | --- | --- | --- |
-| 21 Pantheon (+ keepers) | 22 (Keys 0–21) | `http://127.0.0.1:9393` | 0 (`node server.js`) |
+| 23 Pantheon agents | 22 (Keys 0–21) | `http://127.0.0.1:9393` | 0 (`node server.js`) |
 
+- **Public showcase**: [https://zoth-civilization.netlify.app/](https://zoth-civilization.netlify.app/) and [https://zoth-tech.netlify.app/world](https://zoth-tech.netlify.app/world)
 - **Zoth Studio v2 Dossier**: [https://zoth.nullai.tech/tools/zoth-civilization](https://zoth.nullai.tech/tools/zoth-civilization)
 - **Standalone Loopback Daemon**: `http://127.0.0.1:9393`
 - **Support Development**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
