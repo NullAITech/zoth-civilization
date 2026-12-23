@@ -18,14 +18,14 @@
 | 23 Pantheon agents | 22 (Keys 0–21) | `http://127.0.0.1:9393` | 0 (`node server.js`) |
 
 - **Public showcase**: [https://zoth-civilization.netlify.app/](https://zoth-civilization.netlify.app/) and [https://zoth-tech.netlify.app/world](https://zoth-tech.netlify.app/world)
-- **Zoth Studio v2 Dossier**: [https://zoth.nullai.tech/tools/zoth-civilization](https://zoth.nullai.tech/tools/zoth-civilization)
+- **Zoth Studio v2 Dossier**: [https://zoth.tech/tools/zoth-civilization](https://zoth.tech/tools/zoth-civilization)
 - **Standalone Loopback Daemon**: `http://127.0.0.1:9393`
 - **Support Development**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 
 ## 30-Second Quickstart
 
 ```bash
-git clone https://github.com/1nc0gn30/zoth-civilization.git
+git clone https://github.com/NullAITech/zoth-civilization.git
 cd zoth-civilization
 
 # Optional: copy environment template for local customization
@@ -121,7 +121,7 @@ Runs offline with deterministic heuristics; upgrades to live dialogue via **Nous
 
 ## Zoth Studio v2 Integration
 
-Indexed as `zoth-civilization` at [https://zoth.nullai.tech/tools/zoth-civilization](https://zoth.nullai.tech/tools/zoth-civilization) (`http://127.0.0.1:3000/tools/zoth-civilization`), streaming live state from `http://127.0.0.1:9393/api/status` and `/api/stream`.
+Indexed as `zoth-civilization` at [https://zoth.tech/tools/zoth-civilization](https://zoth.tech/tools/zoth-civilization) (`http://127.0.0.1:3000/tools/zoth-civilization`), streaming live state from `http://127.0.0.1:9393/api/status` and `/api/stream`.
 
 ## Testing & Verification
 
@@ -173,4 +173,4 @@ Zoth Civilization v3.0 is free and open-access with zero paywalls. Optional supp
 
 ## License
 
-MIT License. Copyright (c) 2026 **Neal Frazier Tech (@1nc0gn30) • NullAI Platform** · [GitHub (zoth-civilization)](https://github.com/1nc0gn30/zoth-civilization) · [NullAI Platform](https://nullai.tech). See [LICENSE](LICENSE).
+MIT License. Copyright (c) 2026 **Neal Frazier Tech (@1nc0gn30) • NullAI Platform** · [GitHub (zoth-civilization)](https://github.com/NullAITech/zoth-civilization) · [NullAI Platform](https://nullai.tech). See [LICENSE](LICENSE).
